@@ -1,0 +1,20 @@
+<section class="contenedor-productos">
+  <h1 class="titulo-seccion">Nuestros Productos</h1>
+
+  <div class="grid-productos">
+    @for(producto of producto(); track $index){
+      <article class="tarjeta-producto">
+        <div class="icono-producto">📦</div> 
+        <div class="info-producto">
+          <h2 class="marca">{{producto.marca}}</h2>
+          <p class="cantidad">
+            <span>Stock:</span> {{producto.cantidad}} unidades
+          </p>
+        </div>
+        <button class="btn-detalles">Ver detalles</button>
+      </article>
+    } @empty {
+      <p>No hay productos disponibles en este momento.</p>
+    }
+  </div>
+</section>
